@@ -23,8 +23,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define VIAL_UNLOCK_COMBO_COLS {0, 1}
 
 #undef DYNAMIC_KEYMAP_LAYER_COUNT
-#define DYNAMIC_KEYMAP_LAYER_COUNT 4
-#define TAPPING_TERM 180
+#define DYNAMIC_KEYMAP_LAYER_COUNT 7
+#define TAPPING_TERM 400 // same value as figo.vil
+
+// Defaults for Vial's QMK Settings (still adjustable in the Vial GUI)
+#define QS_DEFAULT_TAPPING_V2    (1 << QS_tapping_chordal_hold_bit)
+#define QS_DEFAULT_FLOW_TAP_TERM 150
+
+#define LEADER_TIMEOUT 500
+#define LEADER_PER_KEY_TIMING
+
+#define SPLIT_OLED_ENABLE
 
 //#define USE_MATRIX_I2C
 #ifdef KEYBOARD_crkbd_rev1_legacy

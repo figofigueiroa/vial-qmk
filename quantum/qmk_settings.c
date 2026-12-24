@@ -187,6 +187,13 @@ void qmk_settings_init(void) {
     }
 }
 
+#ifndef QS_DEFAULT_TAPPING_V2
+#define QS_DEFAULT_TAPPING_V2 0
+#endif
+#ifndef QS_DEFAULT_FLOW_TAP_TERM
+#define QS_DEFAULT_FLOW_TAP_TERM 0
+#endif
+
 void qmk_settings_reset(void) {
     QS.grave_esc_override = 0;
     QS.auto_shift = 0;
@@ -208,12 +215,12 @@ void qmk_settings_reset(void) {
 
     QS.combo_term = COMBO_TERM;
     QS.tapping_term = TAPPING_TERM;
-    QS.tapping_v2 = 0;
+    QS.tapping_v2 = QS_DEFAULT_TAPPING_V2;
     QS.quick_tap_term = TAPPING_TERM;
     QS.tap_code_delay = TAP_CODE_DELAY;
     QS.tap_hold_caps_delay = TAP_HOLD_CAPS_DELAY;
     QS.tapping_toggle = TAPPING_TOGGLE;
-    QS.flow_tap_term = 0;
+    QS.flow_tap_term = QS_DEFAULT_FLOW_TAP_TERM;
 
     eeprom_settings_save();
 
