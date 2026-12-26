@@ -9,7 +9,7 @@
 enum { _BASE, _SYM, _NAV, _NUM, _ZELLIJ, _WM, _WM_MOVE };
 
 enum {
-    MAC_0 = SAFE_RANGE, MAC_1, MAC_2, MAC_3,
+    MAC_0 = SAFE_RANGE, MAC_1, MAC_2, MAC_3, MAC_4,
     // Window manager keys: same order as wm_keys[].
     WM_WS1, WM_WS2, WM_WS3, WM_WS4, WM_WS5, WM_WS6, WM_WS7, WM_WS8, WM_WS9,
     WM_MV1, WM_MV2, WM_MV3, WM_MV4, WM_MV5,
@@ -28,13 +28,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         SENTENCE_CASE_TOGGLE, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_LBRC,
         ESC_WM, LGUI_T(KC_A), LALT_T(KC_S), LSFT_T(KC_D), LCTL_T(KC_F), KC_G, KC_H, LCTL_T(KC_J), LSFT_T(KC_K), LALT_T(KC_L), LGUI_T(KC_SCLN), KC_QUOT,
         LEADER, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH, KC_ENT,
-        OSL(_ZELLIJ), LT(_SYM, KC_SPC), LT(_NAV, KC_TAB), REP_NUM, LT(_SYM, KC_BSPC), QK_REPEAT_KEY
+        OSL(_ZELLIJ), LT(_SYM, KC_SPC), LT(_NAV, KC_TAB), REP_NUM, LT(_SYM, KC_BSPC), QK_ALT_REPEAT_KEY
     ),
     [_SYM] = LAYOUT_split_3x6_3(
         _______, KC_GRV, S(KC_COMM), KC_MINS, S(KC_DOT), S(KC_NUBS), KC_6, S(KC_RBRC), S(KC_NUHS), S(KC_4), S(KC_MINS), _______,
         _______, S(KC_1), S(KC_8), KC_INT1, KC_EQL, S(KC_5), S(KC_3), S(KC_9), S(KC_0), KC_SLSH, S(KC_GRV), _______,
         _______, KC_NUBS, S(KC_EQL), KC_RBRC, KC_NUHS, S(KC_7), S(KC_2), S(KC_SLSH), KC_COMM, KC_DOT, S(KC_INT1), _______,
-        MAC_2, MAC_1, MAC_0, MAC_3, _______, _______
+        MAC_2, MAC_1, MAC_0, MAC_3, MAC_4, _______
     ),
     [_NAV] = LAYOUT_split_3x6_3(
         _______, _______, MS_WHLU, MS_UP, MS_WHLD, SELLINE, _______, KC_DEL, _______, _______, QK_LAYER_LOCK, _______,
@@ -120,6 +120,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
             case MAC_1: SEND_STRING(MACRO_1_TEXT); return false;
             case MAC_2: SEND_STRING(MACRO_2_TEXT); return false;
             case MAC_3: SEND_STRING(MACRO_3_TEXT); return false;
+            case MAC_4: SEND_STRING(MACRO_4_TEXT); return false;
         }
     }
     return true;

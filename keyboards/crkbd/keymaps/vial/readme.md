@@ -16,6 +16,7 @@ Para atualizar a imagem: `./draw.sh` (usa `uvx` e o keymap-drawer). Legendas em 
 | Esc | Esc | camada WM |
 | Polegares esquerdos | camada Zellij (one-shot), Espaço, Tab | Espaço: SYM; Tab: NAV |
 | Polegar direito interno | Repeat | NUM |
+| Polegar direito externo | Alt Repeat | |
 | `,` + `.` juntos | Alt Repeat | |
 | `C` + `,` juntos | Caps Word | |
 

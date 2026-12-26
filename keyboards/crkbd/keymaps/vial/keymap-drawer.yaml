@@ -11,7 +11,7 @@ parse_config:
     "LT(_SYM, KC_BSPC)": {t: Bspc, h: SYM}
     "LT(_NAV, KC_TAB)": {t: Tab, h: NAV}
     "MO(_WM_MOVE)": Move
-    QK_REPEAT_KEY: Repeat
+    QK_ALT_REPEAT_KEY: Alt Rep
     QK_LAYER_LOCK: Lock
     SELWORD: Sel Word
     SELLINE: Sel Line
@@ -19,6 +19,7 @@ parse_config:
     MAC_1: Macro 1
     MAC_2: Macro 2
     MAC_3: Macro 3
+    MAC_4: Macro 4
     "MEH(KC_H)": Focus ←
     "MEH(KC_J)": Focus ↓
     "MEH(KC_K)": Focus ↑
