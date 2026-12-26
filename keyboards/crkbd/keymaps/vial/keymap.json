@@ -1,3 +1,9 @@
 {
-    "modules": ["getreuer/sentence_case"]
+    "modules": [
+        "getreuer/sentence_case",
+        "getreuer/super_leader",
+        "figo/repeat_thumb",
+        "getreuer/cyclotab",
+        "getreuer/select_word"
+    ]
 }

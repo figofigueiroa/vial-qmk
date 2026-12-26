@@ -18,21 +18,32 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-#define VIAL_KEYBOARD_UID {0x3B, 0x6B, 0xA0, 0x29, 0x80, 0x56, 0xED, 0xD1}
-#define VIAL_UNLOCK_COMBO_ROWS {0, 0}
-#define VIAL_UNLOCK_COMBO_COLS {0, 1}
+// Tap-hold
+#define TAPPING_TERM 200
+#define PERMISSIVE_HOLD
+#define CHORDAL_HOLD
+#define FLOW_TAP_TERM 150
 
-#undef DYNAMIC_KEYMAP_LAYER_COUNT
-#define DYNAMIC_KEYMAP_LAYER_COUNT 7
-#define TAPPING_TERM 400 // same value as figo.vil
+#define COMBO_TERM 50
+#define ONESHOT_TAP_TOGGLE 5
+#define ONESHOT_TIMEOUT 5000
 
-// Defaults for Vial's QMK Settings (still adjustable in the Vial GUI)
-#define QS_DEFAULT_TAPPING_V2    (1 << QS_tapping_chordal_hold_bit)
-#define QS_DEFAULT_FLOW_TAP_TERM 150
+// Mouse keys
+#define MOUSEKEY_DELAY 10
+#define MOUSEKEY_INTERVAL 20
+#define MOUSEKEY_MOVE_DELTA 8
+#define MOUSEKEY_MAX_SPEED 10
+#define MOUSEKEY_TIME_TO_MAX 30
+#define MOUSEKEY_WHEEL_DELAY 10
+#define MOUSEKEY_WHEEL_INTERVAL 80
+#define MOUSEKEY_WHEEL_MAX_SPEED 8
+#define MOUSEKEY_WHEEL_TIME_TO_MAX 40
 
-#define LEADER_TIMEOUT 500
-#define LEADER_PER_KEY_TIMING
+#define SUPER_LEADER_TIMEOUT 800
+#define CYCLOTAB_KEYS A(KC_TAB), C(KC_TAB)
+#define LAYER_LOCK_IDLE_TIMEOUT 60000 // unlock after 60 s idle
 
+#define SPLIT_LAYER_STATE_ENABLE // the right OLED shows the layer
 #define SPLIT_OLED_ENABLE
 
 //#define USE_MATRIX_I2C
