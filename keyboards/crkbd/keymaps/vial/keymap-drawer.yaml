@@ -1,0 +1,122 @@
+# Legends for keymap-drawer (see draw.sh).
+parse_config:
+  layer_legend_map: {SYM: SYM, NAV: NAV, NUM: NUM, ZELL: Zellij, WM: WM, MOVE: Move}
+  raw_binding_map:
+    SENTENCE_CASE_TOGGLE: Sent Case
+    LEADER: Lead
+    ESC_WM: {t: Esc, h: WM}
+    REP_NUM: {t: Repeat, h: NUM}
+    "OSL(_ZELLIJ)": {t: Zellij, h: sticky}
+    "LT(_SYM, KC_SPC)": {t: Spc, h: SYM}
+    "LT(_SYM, KC_BSPC)": {t: Bspc, h: SYM}
+    "LT(_NAV, KC_TAB)": {t: Tab, h: NAV}
+    "MO(_WM_MOVE)": Move
+    QK_REPEAT_KEY: Repeat
+    QK_LAYER_LOCK: Lock
+    SELWORD: Sel Word
+    SELLINE: Sel Line
+    MAC_0: Macro 0
+    MAC_1: Macro 1
+    MAC_2: Macro 2
+    MAC_3: Macro 3
+    "MEH(KC_H)": Focus ←
+    "MEH(KC_J)": Focus ↓
+    "MEH(KC_K)": Focus ↑
+    "MEH(KC_L)": Focus →
+    "MEH(KC_N)": Move ←
+    "MEH(KC_M)": Move ↓
+    "MEH(KC_W)": Move ↑
+    "MEH(KC_E)": Move →
+    "MEH(KC_U)": Smaller
+    "MEH(KC_I)": Bigger
+    "MEH(KC_V)": Pane →
+    "MEH(KC_D)": Pane ↓
+    "MEH(KC_F)": Float
+    "MEH(KC_Z)": Full
+    "MEH(KC_X)": Close
+    "MEH(KC_C)": New Tab
+    "MEH(KC_1)": Tab 1
+    "MEH(KC_2)": Tab 2
+    "MEH(KC_3)": Tab 3
+    "MEH(KC_4)": Tab 4
+    "MEH(KC_5)": Tab 5
+    "MEH(KC_R)": Rename
+    "MEH(KC_Q)": Detach
+    "MEH(KC_G)": Search
+    "MEH(KC_O)": Edit Back
+    "MEH(KC_S)": Sessions
+    WM_WS1: WS 1
+    WM_WS2: WS 2
+    WM_WS3: WS 3
+    WM_WS4: WS 4
+    WM_WS5: WS 5
+    WM_MV1: To WS 1
+    WM_MV2: To WS 2
+    WM_MV3: To WS 3
+    WM_MV4: To WS 4
+    WM_MV5: To WS 5
+    WM_FL: Focus ←
+    WM_FD: Focus ↓
+    WM_FU: Focus ↑
+    WM_FR: Focus →
+    WM_ML: Move ←
+    WM_MD: Move ↓
+    WM_MU: Move ↑
+    WM_MR: Move →
+    WM_RWN: Narrower
+    WM_RHN: Shorter
+    WM_RHP: Taller
+    WM_RWP: Wider
+    WM_PREV: Prev WS
+    WM_NEXT: Next WS
+    WM_LAST: Last WS
+    WM_FULL: Full
+    WM_FLT: Float
+    WM_SPLT: Split
+    WM_CLOS: Close
+    WM_TERM: Term
+    # ABNT2 legends: what the host prints, not the US keycode name
+    KC_LBRC: "´"
+    KC_QUOT: "~"
+    KC_SLSH: ";"
+    "LGUI_T(KC_SCLN)": {t: ç, h: LGUI}
+    KC_GRV: "'"
+    "S(KC_GRV)": '"'
+    "S(KC_COMM)": "<"
+    "S(KC_DOT)": ">"
+    KC_NUBS: \
+    "S(KC_NUBS)": "|"
+    KC_RBRC: "["
+    "S(KC_RBRC)": "{"
+    KC_NUHS: "]"
+    "S(KC_NUHS)": "}"
+    KC_INT1: /
+    "S(KC_INT1)": "?"
+    "S(KC_SLSH)": ":"
+    "S(KC_MINS)": _
+    "S(KC_EQL)": +
+    "S(KC_1)": "!"
+    "S(KC_2)": "@"
+    "S(KC_3)": "#"
+    "S(KC_4)": $
+    "S(KC_5)": "%"
+    "S(KC_7)": "&"
+    "S(KC_8)": "*"
+    "S(KC_9)": (
+    "S(KC_0)": )
+    # short labels
+    "A(KC_TAB)": Alt Tab
+    "S(A(KC_TAB))": Alt ⇧Tab
+    "C(KC_TAB)": Ctl Tab
+    "S(C(KC_TAB))": Ctl ⇧Tab
+    MS_UP: Mouse ↑
+    MS_DOWN: Mouse ↓
+    MS_LEFT: Mouse ←
+    MS_RGHT: Mouse →
+    MS_WHLU: Whl ↑
+    MS_WHLD: Whl ↓
+    MS_WHLL: Whl ←
+    MS_WHLR: Whl →
+    MS_BTN1: Click L
+    MS_BTN2: Click R
+    MS_BTN3: Click M

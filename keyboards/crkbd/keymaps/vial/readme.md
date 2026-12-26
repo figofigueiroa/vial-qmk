@@ -3,6 +3,10 @@
 Compilar: `qmk compile -kb crkbd/rev1 -km vial` (a pasta manteve o nome antigo).
 As macros ficam em `macros_private.h`, ignorado pelo git. Elas vão dentro do `.uf2`: não compartilhe o arquivo.
 
+![Mapa das camadas](keymap.svg)
+
+Para atualizar a imagem: `./draw.sh` (usa `uvx` e o keymap-drawer). Legendas em ABNT2.
+
 ## Teclas
 
 | Onde | Toque | Segurar |
