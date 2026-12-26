@@ -62,3 +62,22 @@ GlazeWM (config padrão) no Windows, Omarchy no Linux.
 | 1 a 5 | ir para a aba |
 | Y / P / G | renomear aba / detach / buscar no scrollback |
 | O / S | editar scrollback / sessões |
+
+## Alt Repeat
+
+Depois da tecla da esquerda, o Alt Repeat (polegar direito externo, ou `,` + `.`) envia a da direita.
+`↔` vale nos dois sentidos.
+
+| Pares |
+|---|
+| Alt+Tab ↔ Shift+Alt+Tab, Ctrl+Tab ↔ Ctrl+Shift+Tab, Super+Tab ↔ Super+Shift+Tab, Tab ↔ Shift+Tab |
+| Ctrl+T → Ctrl+W, Ctrl+W → Ctrl+Shift+T |
+| Ctrl+Z ↔ Ctrl+Shift+Z, Ctrl+= ↔ Ctrl+-, Ctrl+G ↔ Ctrl+Shift+G |
+| Ctrl+C e Ctrl+X → Ctrl+V, Ctrl+Shift+C → Ctrl+Shift+V |
+| n ↔ N, u → Ctrl+R, ; ↔ , , > ↔ <, * ↔ #, ( ↔ ), [ ↔ ], { ↔ } |
+| Zellij: foco, tamanho e mover pane |
+| WM: workspace, foco, mover e redimensionar |
+| Ctrl+H ↔ Ctrl+L, Ctrl+J ↔ Ctrl+K, Alt+J ↔ Alt+K (Neovim) |
+| `]x` ↔ `[x`, com x = d e w q h b y f c a p. O Repeat envia o mesmo salto. Vale também ao digitar `[a` em código. |
+
+Já vêm do QMK: setas, hjkl, W/B, Ctrl+D/U, Ctrl+F/B, Ctrl+N/P, Ctrl+O/I, PgUp/PgDn, Home/End, mídia e mouse.

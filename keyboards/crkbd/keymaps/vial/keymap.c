@@ -18,6 +18,7 @@ enum {
     WM_RWN, WM_RHN, WM_RHP, WM_RWP,
     WM_PREV, WM_NEXT, WM_LAST,
     WM_FULL, WM_FLT, WM_SPLT, WM_CLOS, WM_TERM, WM_MIC,
+    MOT_PREV, MOT_NEXT, // Neovim "[x" / "]x" jumps, set by motion_track()
 };
 
 #define REP_NUM LT(_NUM, KC_NO) // tap: Repeat (modules/figo/repeat_thumb)
@@ -98,6 +99,38 @@ static const uint16_t PROGMEM wm_keys[][2] = {
 };
 _Static_assert(ARRAY_SIZE(wm_keys) == WM_MIC - WM_WS1 + 1, "wm_keys out of sync with the enum");
 
+// motion:begin
+static uint16_t motion_letter; // letter of the last jump, with Shift if any
+
+// Repeat only knows one key. When a jump letter follows "[" or "]" (ABNT2:
+// KC_RBRC / KC_NUHS), remember the whole pair instead of the letter.
+static void motion_track(uint16_t keycode, uint8_t mods) {
+    static uint16_t prev = KC_NO;
+    if (IS_QK_MOD_TAP(keycode)) {
+        keycode = QK_MOD_TAP_GET_TAP_KEYCODE(keycode);
+    } else if (IS_QK_LAYER_TAP(keycode)) {
+        keycode = QK_LAYER_TAP_GET_TAP_KEYCODE(keycode);
+    }
+    const uint16_t bracket = prev;
+    prev = mods ? KC_NO : keycode; // only an unmodified bracket starts a jump
+    if ((bracket != KC_RBRC && bracket != KC_NUHS) || (mods & ~MOD_MASK_SHIFT)) return;
+    switch (keycode) {
+        case KC_D: case KC_E: case KC_W: case KC_Q: case KC_H: case KC_B:
+        case KC_Y: case KC_F: case KC_C: case KC_A: case KC_P:
+            motion_letter = mods ? S(keycode) : keycode;
+            set_last_keycode(bracket == KC_NUHS ? MOT_NEXT : MOT_PREV);
+            set_last_mods(0);
+    }
+}
+// motion:end
+
+void post_process_record_user(uint16_t keycode, keyrecord_t* record) {
+    // True only for a key Repeat just remembered: not for layers, mods or repeats.
+    if (record->event.pressed && get_repeat_key_count() == 0 && keycode == get_last_keycode()) {
+        motion_track(keycode, get_last_mods());
+    }
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     // With NAV locked, the first Esc only unlocks it.
     if (keycode == ESC_WM && record->tap.count && record->event.pressed && is_layer_locked(_NAV)) {
@@ -116,6 +149,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
     }
     if (record->event.pressed) {
         switch (keycode) {
+            case MOT_PREV:
+            case MOT_NEXT:
+                tap_code16(keycode == MOT_NEXT ? KC_NUHS : KC_RBRC);
+                tap_code16(motion_letter);
+                return false;
             case MAC_0: SEND_STRING(MACRO_0_TEXT); return false;
             case MAC_1: SEND_STRING(MACRO_1_TEXT); return false;
             case MAC_2: SEND_STRING(MACRO_2_TEXT); return false;
@@ -153,6 +191,25 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
         {G(KC_TAB), S(G(KC_TAB)), true},
         {KC_TAB, S(KC_TAB), true},
         {C(KC_Z), S(C(KC_Z)), true},
+        // browser and apps
+        {C(KC_T), C(KC_W), false},       // close the new tab
+        {C(KC_W), S(C(KC_T)), false},    // reopen it
+        {C(KC_EQL), C(KC_MINS), true},   // zoom
+        {C(KC_G), S(C(KC_G)), true},     // find next / previous
+        {C(KC_C), C(KC_V), false},
+        {C(KC_X), C(KC_V), false},
+        {S(C(KC_C)), S(C(KC_V)), false}, // terminal copy / paste
+        // Neovim
+        {S(KC_DOT), S(KC_COMM), true},   // > <
+        {S(KC_8), S(KC_3), true},        // * #
+        // Zellij: move pane
+        {MEH(KC_N), MEH(KC_E), true},
+        {MEH(KC_M), MEH(KC_W), true},
+        // Neovim: windows, move line, "[x" / "]x" jumps
+        {C(KC_H), C(KC_L), true},
+        {C(KC_J), C(KC_K), true},
+        {A(KC_J), A(KC_K), true},
+        {MOT_PREV, MOT_NEXT, true},
         // window manager
         {WM_PREV, WM_NEXT, true},
         {WM_FL, WM_FR, true},
