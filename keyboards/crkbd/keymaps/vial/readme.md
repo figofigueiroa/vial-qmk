@@ -78,6 +78,7 @@ Depois da tecla da esquerda, o Alt Repeat (polegar direito externo, ou `,` + `.`
 | Zellij: foco, tamanho e mover pane |
 | WM: workspace, foco, mover e redimensionar |
 | Ctrl+H ↔ Ctrl+L, Ctrl+J ↔ Ctrl+K, Alt+J ↔ Alt+K (Neovim) |
-| `]x` ↔ `[x`, com x = d e w q h b y f c a p. O Repeat envia o mesmo salto. Vale também ao digitar `[a` em código. |
+| `]x` ↔ `[x`, com x = d e w q h b y f c a p x. O Repeat envia o mesmo salto. Vale também ao digitar `[a` em código. |
+| zo ↔ zc, zO ↔ zC, zR ↔ zM (só o Alt Repeat; o Repeat envia a letra) |
 
 Já vêm do QMK: setas, hjkl, W/B, Ctrl+D/U, Ctrl+F/B, Ctrl+N/P, Ctrl+O/I, PgUp/PgDn, Home/End, mídia e mouse.

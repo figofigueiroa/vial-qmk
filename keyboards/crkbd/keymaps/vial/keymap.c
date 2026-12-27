@@ -19,6 +19,7 @@ enum {
     WM_PREV, WM_NEXT, WM_LAST,
     WM_FULL, WM_FLT, WM_SPLT, WM_CLOS, WM_TERM, WM_MIC,
     MOT_PREV, MOT_NEXT, // Neovim "[x" / "]x" jumps, set by motion_track()
+    FOLD_O, FOLD_C, FOLD_OO, FOLD_CC, FOLD_R, FOLD_M, // zo zc zO zC zR zM, same order as fold_keys[]
 };
 
 #define REP_NUM LT(_NUM, KC_NO) // tap: Repeat (modules/figo/repeat_thumb)
@@ -101,6 +102,7 @@ _Static_assert(ARRAY_SIZE(wm_keys) == WM_MIC - WM_WS1 + 1, "wm_keys out of sync 
 
 // motion:begin
 static uint16_t motion_letter; // letter of the last jump, with Shift if any
+static const uint16_t fold_keys[] = {KC_O, KC_C, S(KC_O), S(KC_C), S(KC_R), S(KC_M)};
 
 // Repeat only knows one key. When a jump letter follows "[" or "]" (ABNT2:
 // KC_RBRC / KC_NUHS), remember the whole pair instead of the letter.
@@ -113,10 +115,21 @@ static void motion_track(uint16_t keycode, uint8_t mods) {
     }
     const uint16_t bracket = prev;
     prev = mods ? KC_NO : keycode; // only an unmodified bracket starts a jump
-    if ((bracket != KC_RBRC && bracket != KC_NUHS) || (mods & ~MOD_MASK_SHIFT)) return;
+    if (mods & ~MOD_MASK_SHIFT) return;
+    if (bracket == KC_Z) {
+        const uint16_t letter = mods ? S(keycode) : keycode;
+        for (uint8_t i = 0; i < sizeof(fold_keys) / sizeof(fold_keys[0]); ++i) {
+            if (letter == fold_keys[i]) {
+                set_last_keycode(FOLD_O + i);
+                set_last_mods(0);
+            }
+        }
+        return;
+    }
+    if (bracket != KC_RBRC && bracket != KC_NUHS) return;
     switch (keycode) {
         case KC_D: case KC_E: case KC_W: case KC_Q: case KC_H: case KC_B:
-        case KC_Y: case KC_F: case KC_C: case KC_A: case KC_P:
+        case KC_Y: case KC_F: case KC_C: case KC_A: case KC_P: case KC_X:
             motion_letter = mods ? S(keycode) : keycode;
             set_last_keycode(bracket == KC_NUHS ? MOT_NEXT : MOT_PREV);
             set_last_mods(0);
@@ -144,6 +157,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
             register_code16(kc);
         } else {
             unregister_code16(kc);
+        }
+        return false;
+    }
+    if (keycode >= FOLD_O && keycode <= FOLD_M) {
+        if (record->event.pressed) {
+            // Repeat (count > 0) sends just the letter, so typing is unaffected;
+            // Alt Repeat arrives with the opposite fold and sends "z" too.
+            if (get_repeat_key_count() <= 0) tap_code(KC_Z);
+            tap_code16(fold_keys[keycode - FOLD_O]);
         }
         return false;
     }
@@ -210,6 +232,9 @@ uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
         {C(KC_J), C(KC_K), true},
         {A(KC_J), A(KC_K), true},
         {MOT_PREV, MOT_NEXT, true},
+        {FOLD_O, FOLD_C, true},
+        {FOLD_OO, FOLD_CC, true},
+        {FOLD_R, FOLD_M, true},
         // window manager
         {WM_PREV, WM_NEXT, true},
         {WM_FL, WM_FR, true},
